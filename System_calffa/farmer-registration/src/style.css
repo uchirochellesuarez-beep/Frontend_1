@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap');
+
+/* ===================== MODERN AGRI UI SYSTEM ===================== */
+:root {
+  /* 🌿 Modern Premium Green Palette */
+  --primary-green: #2F9E6D;
+  --secondary-green: #278a5f;
+  --dark-green: #1f6f4b;
+  --light-green: #E8F7EF;
+  --soft-green: #D9F5E8;
+
+  /* 🌾 Earth Tone Balance */
+  --earth-brown: #8B5E3C;
+  --wheat-gold: #D4A437;
+
+  /* 🌫️ Neutrals (more modern, less gray-heavy) */
+  --text-dark: #1F2A2E;
+  --text-light: #6B7B7F;
+  --background: #F7FAF8;
+  --card-bg: #FFFFFF;
+  --border: #E6ECEB;
+
+  /* 🌤️ Status Colors (softened for UI comfort) */
+  --success: #2E8B57;
+  --warning: #D4A437;
+  --error: #C44536;
+
+  /* ✨ Shadows (modern soft UI) */
+  --shadow-sm: 0 2px 6px rgba(0,0,0,0.06);
+  --shadow-md: 0 8px 20px rgba(0,0,0,0.08);
+  --shadow-lg: 0 14px 35px rgba(0,0,0,0.12);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --transition: all 0.25s ease;
+}
+
+/* ===================== BASE ===================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Open Sans', sans-serif;
+  color: var(--text-dark);
+  background: linear-gradient(180deg, var(--background), #ffffff);
+  min-height: 100vh;
+}
+
+/* ===================== BACKDROP (SIMPLIFIED FOR CLEAN LOOK) ===================== */
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(47,158,109,0.08), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(212,164,55,0.05), transparent 40%);
+  opacity: 0.6;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ===================== HEADER ===================== */
+
+.app-header {
+  background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+  color: white;
+  padding: 1rem 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+.header-title {
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+.header-subtitle {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* ===================== BUTTONS (MODERNIZED) ===================== */
+
+.nav-links {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.nav-btn {
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Primary */
+.nav-btn-primary {
+  background: var(--primary-green);
+  color: white;
+}
+.nav-btn-primary:hover {
+  background: var(--secondary-green);
+  transform: translateY(-2px);
+}
+
+/* Secondary */
+.nav-btn-secondary {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  backdrop-filter: blur(8px);
+}
+.nav-btn-secondary:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+/* Admin */
+.nav-btn-admin {
+  background: var(--wheat-gold);
+  color: white;
+}
+.nav-btn-admin:hover {
+  filter: brightness(0.95);
+  transform: translateY(-2px);
+}
+
+/* ===================== MAIN ===================== */
+
+.main-content {
+  max-width: 1200px;
+  margin: auto;
+  padding: 2rem 1rem;
+}
+
+/* ===================== FOOTER ===================== */
+
+.app-footer {
+  background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+  color: white;
+  padding: 2rem 1rem;
+  margin-top: 3rem;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ===================== CARD ===================== */
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem;
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ===================== UTILITIES ===================== */
+
+.text-center { text-align: center; }
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+
+.mt-4 { margin-top: 1rem; }
+.mt-8 { margin-top: 2rem; }
+
+.p-4 { padding: 1rem; }
+.p-6 { padding: 1.5rem; }
+
+.rounded { border-radius: var(--radius-md); }
+
+.shadow { box-shadow: var(--shadow-sm); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+
+/* ===================== RESPONSIVE ===================== */
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .main-content {
+    padding: 1rem;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
